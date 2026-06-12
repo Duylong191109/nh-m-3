@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXURY FASHION - Thời Trang Đẳng Cấp</title>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<style>
+/* --- 1. RESET & GENERAL STYLES --- */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Playfair Display', 'Segoe UI', serif;
+}
+
+body{
+    background: #fafafa;
+    color: #111;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+/* --- 2. HEADER NAVIGATION --- */
+header{
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #111;
+}
+
+.logo span {
+    color: #b89243;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+nav a{
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 2px;
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: #b89243;
+    transition: width 0.3s ease;
+}
+
+nav a:hover, .cart-icon-btn:hover {
+    color: #b89243;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Nút Giỏ Hàng trên Header */
+.cart-icon-btn {
+    background: none;
+    border: none;
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+    padding: 5px 0;
+    color: #111;
+    transition: all 0.3s;
+}
+
+#cart-count {
+    background: #b89243;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 7px;
+    font-size: 11px;
+    margin-left: 5px;
+    position: relative;
+    top: -2px;
+}
+
+/* --- 3. PREMIUM HERO BANNER --- */
+.banner{
+    height: 75vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.banner h1{
+    font-size: 55px;
+    font-weight: 300;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.banner p{
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+    font-weight: 300;
+    color: #e5e5e5;
+}
+
+.banner button{
+    padding: 15px 40px;
+    border: 1px solid #ffffff;
+    background: transparent;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.banner button:hover{
+    background: #ffffff;
+    color: #111;
+}
+
+/* --- 4. SECTION TITLE --- */
+.section-title{
+    text-align: center;
+    margin: 80px 0 40px;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 2px;
+    background: #b89243;
+    margin: 15px auto 0;
+}
+
+/* --- 5. PRODUCTS GRID --- */
+.products{
+    width: 84%;
+    margin: 0 auto 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.products-last {
+    margin-bottom: 100px; 
+}
+
+.card{
+    background: white;
+    border-radius: 0px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+.img-container {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+}
+
+.card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #b89243;
+    color: white;
+    padding: 5px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.info{
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.info h3{
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    color: #333;
+}
+
+.price{
+    color: #111;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.buy{
+    width: 100%;
+    background: #111;
+    color: white;
+    padding: 12px 0;
+    border: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.buy:hover{
+    background: #b89243;
+    color: white;
+}
+
+/* --- 6. GIỎ HÀNG SIDEBAR ĐẲNG CẤP --- */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -450px; /* Ẩn đi mặc định */
+    width: 420px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+    z-index: 2000;
+    transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    padding: 30px 25px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h2 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+.cart-items-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 25px;
+}
+
+/* Từng item trong giỏ hàng */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #eee;
+}
+
+.cart-item-info h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+.cart-item-info p {
+    font-size: 13px;
+    color: #b89243;
+    font-weight: 600;
+}
+
+.cart-item-qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-item-qty button {
+    background: #f0f0f0;
+    border: none;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    cursor: pointer;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+/* Chân giỏ hàng & Tính tiền */
+.cart-footer {
+    padding: 30px 25px;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+#total-price-display {
+    color: #b89243;
+    font-size: 18px;
+}
+
+.cart-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-export-bill {
+    background: #b89243;
+    color: white;
+    border: none;
+    padding: 15px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-export-bill:hover {
+    background: #111;
+}
+
+/* Lớp nền mờ khi mở giỏ hàng */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1500;
+    display: none;
+}
+
+.cart-overlay.show {
+    display: block;
+}
+
+/* --- 7. PREMIUM FOOTER --- */
+footer{
+    background: #111;
+    color: #999;
+    padding: 70px 8% 30px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 50px;
+    margin-bottom: 30px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-column h4 {
+    color: #fff;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.footer-column p {
+    margin-bottom: 10px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a:hover {
+    color: #b89243;
+    padding-left: 5px;
+}
+
+.footer-logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.footer-logo-text span {
+    color: #b89243;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.social-links a {
+    margin-left: 15px;
+    color: #fff;
+}
+.social-links a:hover {
+    color: #b89243;
+}
+
+/* --- 8. RESPONSIVE --- */
+@media (max-width: 768px) {
+    header {
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .banner h1 { font-size: 38px; }
+    .products { width: 90%; gap: 20px; }
+    footer { padding: 50px 5% 30px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .cart-sidebar { width: 100%; right: -100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+<header>
+    <div class="logo">LUXURY<span>.</span></div>
+    <nav>
+        <a href="#">Trang Chủ</a>
+        <a href="#">Nam</a>
+        <a href="#">Nữ</a>
+        <a href="#">Bộ Sưu Tập</a>
+        <a href="#">Liên Hệ</a>
+        <button class="cart-icon-btn" onclick="toggleCart()">
+            Giỏ Hàng <span id="cart-count">0</span>
+        </button>
+    </nav>
+</header>
+
+<div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <h2>Giỏ Hàng Của Bạn</h2>
+        <button class="close-cart" onclick="toggleCart()">×</button>
+    </div>
+    
+    <div class="cart-items-container" id="cart-items-content">
+    </div>
+    
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Tổng Tiền:</span>
+            <span id="total-price-display">0đ</span>
+        </div>
+        <div class="cart-actions">
+            <button class="btn-export-bill" onclick="exportCartToExcel()">Xuất Hóa Đơn (Excel)</button>
+        </div>
+    </div>
+</div>
+
+<section class="banner">
+    <h1>NEW COLLECTION 2026</h1>
+    <p>Tinh hoa thời trang & Đẳng cấp Thượng lưu</p>
+    <button>Khám Phá Ngay</button>
+</section>
+
+
+<h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+
+<div class="products">
+    <div class="card" data-id="SP001">
+        <div class="img-container">
+            <span class="tag">New</span>
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Áo Thun Premium">
+        </div>
+        <div class="info">
+            <h3>Áo Thun Premium Cotton</h3>
+            <div class="price" data-value="299000">299.000đ</div>
+            <button class="buy" onclick="addToCart('SP001', 'Áo Thun Premium Cotton', 299000)">Thêm Vào Giỏ</button>
+        </div>
+    </div>
+
+    <div class="card" data-id="SP002">
+        <div class="img-container">
+            <span class="tag">Hot</span>
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Váy Thời Trang Nữ">
+        </div>
+        <div class="info">
+            <h3>Váy Lụa Thời Trang Nữ</h3>
+            <div class="price" data-value="499000">499.000đ</div>
+            <button class="buy" onclick="addToCart('SP002', 'Váy Lụa Thời Trang Nữ', 499000)">Thêm Vào Giỏ</button>
+        </div>
+    </div>
+
+    <div class="card" data-id="SP003">
+        <div class="img-container">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Set Công Sở">
+        </div>
+        <div class="info">
+            <h3>Set Đồ Công Sở Tweed</h3>
+            <div class="price" data-value="699000">699.000đ</div>
+            <button class="buy" onclick="addToCart('SP003', 'Set Đồ Công Sở Tweed', 699000)">Thêm Vào Giỏ</button>
+        </div>
+    </div>
+
+    <div class="card" data-id="SP004">
+        <div class="img-container">
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600" alt="Áo Sơ Mi Luxury">
+        </div>
+        <div class="info">
+            <h3>Áo Sơ Mi Gấm Luxury</h3>
+            <div class="price" data-value="399000">399.000đ</div>
+            <button class="buy" onclick="addToCart('SP004', 'Áo Sơ Mi Gấm Luxury', 399000)">Thêm Vào Giỏ</button>
+        </div>
+    </div>
+</div>
+
+
+<h2 class="section-title">Phụ Kiện Thời Trang</h2>
+
+<div class="products products-last">
+    <div class="card" data-id="PK001">
+        <div class="img-container">
+            <span class="tag">Hot</span>
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600" alt="Kính Mát Sành Điệu">
+        </div>
+        <div class="info">
+            <h3>Kính Mát Phi Công Gold</h3>
+            <div class="price" data-value="550000">550.000đ</div>
+            <button class="buy" onclick="addToCart('PK001', 'Kính Mát Phi Công Gold', 550000)">Thêm Vào Giỏ</button>
+        </div>
+    </div>
+
+    <div class="card" data-id="PK002">
+        <div class="img-container">
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600" alt="Đồng Hồ Cao Cấp">
+        </div>
+        <div class="info">
+            <h3>Đồng Hồ Cơ Royal Classic</h3>
+            <div class="price" data-value="3800000">3.800.000đ</div>
+            <button class="buy" onclick="addToCart('PK002', 'Đồng Hồ Cơ Royal Classic', 3800000)">Thêm Vào Giỏ</button>
+        </div>
+    </div>
+</div>
+
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-column">
+            <div class="footer-logo-text">LUXURY<span>.</span></div>
+            <p>Hướng tới sứ mệnh cung cấp những sản phẩm thời trang cao cấp hàng đầu uy tín, định hình phong cách sống thượng lưu cho bạn.</p>
+        </div>
+        <div class="footer-column">
+            <h4>Hỗ Trợ Khách Hàng</h4>
+            <ul>
+                <li><a href="#">Chính sách bảo mật</a></li>
+                <li><a href="#">Chính sách đổi trả 1-1</a></li>
+                <li><a href="#">Hướng dẫn chọn Size</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Thông Tin Liên Hệ</h4>
+            <p>📍 Đại lộ Bình Dương, TP. Thủ Dầu Một, Bình Dương</p>
+            <p>☎ Hotline: 0123 456 789</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div>© 2026 LUXURY FASHION. All Rights Reserved.</div>
+    </div>
+</footer>
+
+
+<script>
+// Khởi tạo mảng chứa sản phẩm trong giỏ hàng
+let cart = [];
+
+// 1. Đóng/Mở Giỏ Hàng Sidebar
+function toggleCart() {
+    document.getElementById('cart-sidebar').classList.toggle('open');
+    document.getElementById('cart-overlay').classList.toggle('show');
+}
+
+// 2. Thêm Sản Phẩm Vào Giỏ Hàng
+function addToCart(id, name, price) {
+    // Kiểm tra xem sản phẩm đã tồn tại trong giỏ chưa
+    const existingItem = cart.find(item => item.id === id);
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ id: id, name: name, price: price, quantity: 1 });
+    }
+    
+    updateCartUI();
+}
+
+// 3. Thay đổi số lượng sản phẩm trực tiếp trong giỏ hàng
+function changeQuantity(id, delta) {
+    const item = cart.find(item => item.id === id);
+    if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+            removeFromCart(id);
+            return;
+        }
+    }
+    updateCartUI();
+}
+
+// 4. Xóa sản phẩm khỏi giỏ hàng
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCartUI();
+}
+
+// 5. Cập Nhật Giao Diện Giỏ Hàng & Tính Tổng Tiền
+function updateCartUI() {
+    const cartItemsContent = document.getElementById('cart-items-content');
+    const cartCount = document.getElementById('cart-count');
+    const totalPriceDisplay = document.getElementById('total-price-display');
+    
+    // Đếm tổng số lượng item
+    let totalItems = 0;
+    let totalPrice = 0;
+    
+    cartItemsContent.innerHTML = '';
+    
+    if (cart.length === 0) {
+        // ĐÃ SỬA LỖI: Thêm dấu nháy bao bọc chuỗi HTML hợp lệ dưới đây
+        cartItemsContent.innerHTML = '<p style="text-align:center; color:#999; margin-top:20px;">Giỏ hàng trống.</p>';
+    } else {
+        cart.forEach(item => {
+            totalItems += item.quantity;
+            totalPrice += (item.price * item.quantity);
+            
+            cartItemsContent.innerHTML += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${(item.price * item.quantity).toLocaleString('vi-VN')}đ</p>
+                    </div>
+                    <div class="cart-item-qty">
+                        <button onclick="changeQuantity('${item.id}', -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="changeQuantity('${item.id}', 1)">+</button>
+                        <button class="remove-item" onclick="removeFromCart('${item.id}')">Xóa</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    cartCount.innerText = totalItems;
+    totalPriceDisplay.innerText = totalPrice.toLocaleString('vi-VN') + 'đ';
+}
+
+// 6. XUẤT GIỎ HÀNG RA FILE EXCEL (HÓA ĐƠN)
+function exportCartToExcel() {
+    if (cart.length === 0) {
+        alert("Giỏ hàng của bạn đang trống, không thể xuất hóa đơn!");
+        return;
+    }
+    
+    // Tạo mảng cấu trúc dữ liệu cho File Excel
+    const ExcelRows = [];
+    
+    // Phần đầu hóa đơn
+    ExcelRows.push(["LUXURY FASHION BOUTIQUE"]);
+    ExcelRows.push(["Đại lộ Bình Dương, TP. Thủ Dầu Một, Bình Dương"]);
+    ExcelRows.push(["HÓA ĐƠN CHI TIẾT GIỎ HÀNG"]);
+    ExcelRows.push(["Ngày xuất tệp:", new Date().toLocaleString('vi-VN')]);
+    ExcelRows.push([]); // Dòng trống cách ra
+    
+    // Bảng dữ liệu chính
+    ExcelRows.push(["STT", "Mã SP", "Tên Sản Phẩm", "Đơn Giá (VND)", "Số Lượng", "Thành Tiền (VND)"]);
+    
+    let totalBill = 0;
+    cart.forEach((item, index) => {
+        const subTotal = item.price * item.quantity;
+        totalBill += subTotal;
+        ExcelRows.push([
+            index + 1, 
+            item.id, 
+            item.name, 
+            item.price, 
+            item.quantity, 
+            subTotal
+        ]);
+    });
+    
+    // Dòng Tổng Cộng cuối bảng
+    ExcelRows.push([]);
+    ExcelRows.push(["", "", "", "", "TỔNG TIỀN HÓA ĐƠN:", totalBill]);
+    
+    // Khởi tạo SheetJS tạo file Excel
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(ExcelRows);
+    
+    // Tự động căn chỉnh độ rộng cột
+    ws['!cols'] = [
+        { wch: 6 },  // STT
+        { wch: 12 }, // Mã SP
+        { wch: 30 }, // Tên Sản Phẩm
+        { wch: 15 }, // Đơn Giá
+        { wch: 10 }, // Số lượng
+        { wch: 18 }  // Thành tiền
+    ];
+    
+    XLSX.utils.book_append_sheet(wb, ws, "Hoa_Don_Luxury");
+    
+    // Thực hiện tải file tự động về thiết bị
+    XLSX.writeFile(wb, "Hoa_Don_Luxury_Fashion_2026.xlsx");
+}
+</script>
+
+</body>
+</html>
